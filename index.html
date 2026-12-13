@@ -49,8 +49,8 @@
 <body>
 <canvas id="c"></canvas>
 
-<svg id="dog" viewBox="0 0 365 410" xmlns="http://www.w3.org/2000/svg" aria-label="Perrito">
-  <svg x="45" y="0" width="320" height="410" viewBox="0 0 320 410" overflow="visible">
+<svg id="dog" viewBox="0 0 320 410" xmlns="http://www.w3.org/2000/svg" aria-label="Perrito">
+  <svg x="0" y="0" width="320" height="410" viewBox="0 0 320 410" overflow="visible">
   <g stroke="#6b4a33" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
     <!-- colita café con punta blanca -->
     <g class="tail">
@@ -103,10 +103,10 @@
   </svg>
   <g stroke="#6b4a33" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
     <!-- bracitos café y patitas blancas que sostienen el tallo (punto de agarre: 70,178) -->
-    <path d="M195 262 C148 264 100 250 82 232" fill="none" stroke="#6b4a33" stroke-width="30"/>
-    <path d="M195 262 C148 264 100 250 82 232" fill="none" stroke="#b8733d" stroke-width="24"/>
-    <path d="M185 226 C142 220 98 202 80 184" fill="none" stroke="#6b4a33" stroke-width="30"/>
-    <path d="M185 226 C142 220 98 202 80 184" fill="none" stroke="#b8733d" stroke-width="24"/>
+    <path d="M150 262 C126 262 100 250 82 232" fill="none" stroke="#6b4a33" stroke-width="30"/>
+    <path d="M150 262 C126 262 100 250 82 232" fill="none" stroke="#b8733d" stroke-width="24"/>
+    <path d="M140 226 C120 218 98 202 80 184" fill="none" stroke="#6b4a33" stroke-width="30"/>
+    <path d="M140 226 C120 218 98 202 80 184" fill="none" stroke="#b8733d" stroke-width="24"/>
     <ellipse cx="72" cy="226" rx="22" ry="19" fill="#fffaf2"/>
     <ellipse cx="70" cy="178" rx="22" ry="19" fill="#fffaf2"/>
     <path d="M60 172 L60 184 M70 170 L70 184 M80 172 L80 184 M62 220 L62 232 M72 218 L72 232 M82 220 L82 232" fill="none" stroke-width="2"/>
@@ -556,7 +556,7 @@
   var T_ROSE = 0.45, T_RISE = 1.8, T_BLOOM = 1.6, BLOOM_DUR = 3.2;
   var T_DOG = T_ROSE + T_RISE + 2.0;          // el perrito sale 2 s después de que la rosa terminó de salir
   var T_BUBBLE = T_DOG + 1.0, T_AGAIN = T_BUBBLE + 1.5;
-  var CENTER = { x: 0.0, y: -0.04, s: 0.86 }, HOLD = { x: -0.42, y: 0.35, s: 0.70 };
+  var CENTER = { x: 0.0, y: -0.04, s: 0.86 }, HOLD = { x: -0.36, y: 0.35, s: 0.70 };
   var opened = null, time = 0, rotY = 0, velY = 0.003, drag = null, moved = 0;
 
   function easeOut(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
@@ -627,7 +627,7 @@
         var r = easeOut((tc - T_ROSE) / T_RISE), h = easeIO((tc - T_DOG) / 1.0);
         // altura de agarre: que el perrito quede sentado justo en el borde inferior
         var cs = Math.min(VW / 400, VH / 660);
-        HOLD.y = CAM_Y + (0.5 - (VH - 236 * cs) / VH) * 2 * HALF_VIS + 2.28 * HOLD.s;
+        HOLD.y = CAM_Y + (0.5 - (VH - 236 * cs) / VH) * 2 * HALF_VIS + 2.02 * HOLD.s;
         var px = lerp(lerp(GX, CENTER.x, r), HOLD.x, h);
         var py = lerp(lerp(GROUND + GH + 0.25, CENTER.y, r), HOLD.y, h);
         var sc = lerp(lerp(0.06, CENTER.s, r), HOLD.s, h);
@@ -641,14 +641,14 @@
       }
       // 3) el perrito la agarra y saluda
       if (tc >= T_DOG) {
-        var s = Math.min(VW / 485, VH / 660), a = toScreen(0.0, -2.28, 0, rose);
+        var s = Math.min(VW / 400, VH / 660), a = toScreen(0.02, -2.02, 0, rose);
         var left = a.x - 70 * s, top = a.y - 178 * s;
-        dogEl.style.width = (365 * s) + 'px'; dogEl.style.height = (410 * s) + 'px';
+        dogEl.style.width = (320 * s) + 'px'; dogEl.style.height = (410 * s) + 'px';
         dogEl.style.left = left + 'px'; dogEl.style.top = top + 'px';
         dogEl.classList.add('on');
         bubble.style.fontSize = Math.max(16, 21 * s) + 'px';
         var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
-        var bx = clamp(left + 277 * s - bw * 0.58, 8, VW - bw - 8), by = Math.max(8, top + 46 * s - bh - 12);
+        var bx = clamp(left + 232 * s - bw * 0.58, 8, VW - bw - 8), by = Math.max(8, top + 46 * s - bh - 12);
         bubble.style.left = bx + 'px'; bubble.style.top = by + 'px';
         if (tc >= T_BUBBLE) bubble.classList.add('on');
         if (tc >= T_AGAIN) again.classList.add('on');

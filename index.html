@@ -17,13 +17,13 @@
   #hint.off { opacity: 0; animation: none; }
   @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 
-  #cat { position: fixed; left: 0; top: 0; pointer-events: none; overflow: visible; opacity: 0;
+  #dog { position: fixed; left: 0; top: 0; pointer-events: none; overflow: visible; opacity: 0;
          transform: translate(35%, 130%) rotate(10deg); transform-origin: 50% 100%;
          transition: transform .95s cubic-bezier(.2,1.35,.4,1), opacity .2s linear; }
-  #cat.on { opacity: 1; transform: none; }
-  #cat .head { transform-origin: 190px 200px; animation: tilt 3.2s ease-in-out infinite; }
-  #cat .tail { transform-origin: 268px 360px; animation: wag 1.4s ease-in-out infinite; }
-  #cat .eye  { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
+  #dog.on { opacity: 1; transform: none; }
+  #dog .head { transform-origin: 190px 200px; animation: tilt 3.2s ease-in-out infinite; }
+  #dog .tail { transform-origin: 268px 360px; animation: wag 1.4s ease-in-out infinite; }
+  #dog .eye  { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
   @keyframes tilt  { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
   @keyframes wag   { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(12deg); } }
   @keyframes blink { 0%,45%,49%,100% { transform: scaleY(1); } 47% { transform: scaleY(.08); } }
@@ -49,40 +49,67 @@
 <body>
 <canvas id="c"></canvas>
 
-<svg id="cat" viewBox="0 0 320 410" xmlns="http://www.w3.org/2000/svg" aria-label="Gato blanco">
-  <g stroke="#b9c2d8" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-    <path class="tail" d="M268 372 C322 362 332 292 300 266 C288 257 274 266 280 278 C294 300 284 334 258 348 Z" fill="#fff"/>
-    <path d="M98 400 C78 336 100 252 140 216 C166 200 214 200 240 216 C280 252 302 336 282 400 Z" fill="#fff"/>
-    <ellipse cx="150" cy="398" rx="32" ry="13" fill="#fff"/><ellipse cx="232" cy="398" rx="32" ry="13" fill="#fff"/>
+<svg id="dog" viewBox="0 0 365 410" xmlns="http://www.w3.org/2000/svg" aria-label="Perrito">
+  <svg x="45" y="0" width="320" height="410" viewBox="0 0 320 410" overflow="visible">
+  <g stroke="#6b4a33" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- colita café con punta blanca -->
+    <g class="tail">
+      <path d="M268 372 C318 360 330 300 306 268 C298 258 284 264 288 278 C298 302 290 332 258 348 Z" fill="#b8733d"/>
+      <path d="M306 268 C298 258 284 264 288 278 C291 284 294 290 296 296 C308 290 313 278 306 268 Z" fill="#fffaf2"/>
+    </g>
+    <!-- cuerpo blanco con manchas café a los lados -->
+    <path d="M98 400 C78 336 100 252 140 216 C166 200 214 200 240 216 C280 252 302 336 282 400 Z" fill="#fffaf2"/>
+    <path d="M240 216 C280 252 302 336 282 400 L252 400 C260 340 252 278 226 234 Z" fill="#b8733d" stroke="none"/>
+    <path d="M140 216 C100 252 78 336 98 400 L126 400 C118 340 124 276 156 232 Z" fill="#b8733d" stroke="none"/>
+    <path d="M98 400 C78 336 100 252 140 216 C166 200 214 200 240 216 C280 252 302 336 282 400 Z" fill="none"/>
+    <ellipse cx="150" cy="398" rx="32" ry="13" fill="#fffaf2"/><ellipse cx="232" cy="398" rx="32" ry="13" fill="#fffaf2"/>
+    <path d="M140 392 L140 403 M152 390 L152 404 M164 392 L164 403 M222 392 L222 403 M234 390 L234 404 M246 392 L246 403" fill="none" stroke-width="2"/>
+    <!-- bandana naranja -->
+    <path d="M136 206 C164 222 216 222 244 206 C238 232 212 256 190 266 C168 256 142 232 136 206 Z" fill="#f28a1f" stroke="#b85c0f"/>
+    <path d="M238 214 C252 206 266 210 272 218 C262 222 252 222 244 220 M242 220 C252 228 258 238 256 246 C248 242 244 232 240 224" fill="#f28a1f" stroke="#b85c0f"/>
+    <g fill="#fff" stroke="none"><ellipse cx="190" cy="242" rx="7.5" ry="6.5"/><circle cx="180" cy="232" r="3.4"/><circle cx="187" cy="227" r="3.4"/><circle cx="194" cy="227" r="3.4"/><circle cx="201" cy="232" r="3.4"/></g>
     <g class="head">
-      <path d="M112 100 C104 66 108 40 118 28 C136 38 156 54 168 70 Z" fill="#fff"/>
-      <path d="M268 100 C276 66 272 40 262 28 C244 38 224 54 212 70 Z" fill="#fff"/>
-      <path d="M122 84 C118 64 120 50 124 44 C134 50 146 60 153 70 Z" fill="#ffb8cc" stroke="none"/>
-      <path d="M258 84 C262 64 260 50 256 44 C246 50 234 60 227 70 Z" fill="#ffb8cc" stroke="none"/>
-      <ellipse cx="190" cy="138" rx="90" ry="76" fill="#fff"/>
+      <!-- orejas largas y caídas (opción 2) -->
+      <path d="M130 90 C104 72 74 86 70 116 C66 144 80 168 94 172 C104 150 114 126 134 108 Z" fill="#9c5a2a"/>
+      <path d="M 250 90 C 276 72 306 86 310 116 C 314 144 300 168 286 172 C 276 150 266 126 246 108 Z" fill="#9c5a2a"/>
+      <path d="M118 104 C100 104 88 124 88 146 C90 156 94 162 98 160 C104 140 110 122 122 110 Z" fill="#6b3d1b" stroke="none"/>
+      <path d="M 262 104 C 280 104 292 124 292 146 C 290 156 286 162 282 160 C 276 140 270 122 258 110 Z" fill="#6b3d1b" stroke="none"/>
+      <!-- cabeza -->
+      <ellipse cx="190" cy="138" rx="90" ry="76" fill="#fffaf2"/>
+      <!-- manchas café alrededor de los ojos -->
+      <g stroke="none" fill="#b8733d">
+        <path d="M104 150 C98 114 118 84 168 72 C176 96 176 122 170 148 C150 162 122 162 104 150 Z"/>
+        <path d="M276 150 C282 114 262 84 212 72 C204 96 204 122 210 148 C230 162 258 162 276 150 Z"/>
+      </g>
+      <ellipse cx="190" cy="138" rx="90" ry="76" fill="none"/>
       <!-- gorro navideño -->
       <path d="M126 74 C150 26 214 14 250 50 C268 40 292 52 300 84 C282 70 266 70 256 80 Z" fill="#e0243f" stroke="#a81730"/>
       <circle cx="300" cy="88" r="13" fill="#fff"/>
       <path d="M118 84 C150 56 226 54 262 82 C268 88 264 100 256 98 C222 80 158 82 126 102 C116 104 112 92 118 84 Z" fill="#fff"/>
-      <!-- cara -->
-      <g stroke="none">
-        <ellipse cx="138" cy="166" rx="15" ry="9" fill="#ff9db8" opacity=".55"/>
-        <ellipse cx="242" cy="166" rx="15" ry="9" fill="#ff9db8" opacity=".55"/>
-        <g class="eye"><ellipse cx="156" cy="142" rx="13" ry="16" fill="#2a2a3c"/><circle cx="161" cy="135" r="5.2" fill="#fff"/><circle cx="151" cy="149" r="2.6" fill="#fff"/></g>
-        <g class="eye"><ellipse cx="224" cy="142" rx="13" ry="16" fill="#2a2a3c"/><circle cx="229" cy="135" r="5.2" fill="#fff"/><circle cx="219" cy="149" r="2.6" fill="#fff"/></g>
-        <path d="M183 158 L197 158 L190 166 Z" fill="#ff8fab"/>
-      </g>
-      <path d="M190 166 C190 176 178 180 172 173 M190 166 C190 176 202 180 208 173" fill="none" stroke="#6b7088" stroke-width="2.6"/>
-      <path d="M118 150 L88 144 M118 160 L86 164 M262 150 L292 144 M262 160 L294 164" fill="none" stroke="#c9d0e2" stroke-width="2.2"/>
+      <!-- cejas -->
+      <path d="M134 116 C142 108 156 106 166 112 M246 116 C238 108 224 106 214 112" fill="none" stroke="#5a3a22" stroke-width="3.6"/>
+      <!-- ojos grandes -->
+      <g class="eye"><ellipse cx="152" cy="136" rx="17" ry="19" fill="#fff"/><circle cx="155" cy="138" r="12" fill="#6b4226" stroke="none"/><circle cx="155" cy="139" r="7.5" fill="#1d140e" stroke="none"/><circle cx="160" cy="132" r="4.6" fill="#fff" stroke="none"/><circle cx="150" cy="145" r="2.2" fill="#fff" stroke="none"/></g>
+      <g class="eye"><ellipse cx="228" cy="136" rx="17" ry="19" fill="#fff"/><circle cx="225" cy="138" r="12" fill="#6b4226" stroke="none"/><circle cx="225" cy="139" r="7.5" fill="#1d140e" stroke="none"/><circle cx="230" cy="132" r="4.6" fill="#fff" stroke="none"/><circle cx="220" cy="145" r="2.2" fill="#fff" stroke="none"/></g>
+      <!-- hocico, nariz y lengua -->
+      <ellipse cx="190" cy="178" rx="38" ry="25" fill="#fffaf2" stroke="#d9c8b4" stroke-width="2.4"/>
+      <ellipse cx="136" cy="174" rx="13" ry="8" fill="#ff9db0" stroke="none" opacity=".5"/>
+      <ellipse cx="244" cy="174" rx="13" ry="8" fill="#ff9db0" stroke="none" opacity=".5"/>
+      <path d="M172 184 C178 194 190 194 190 184 C190 194 202 194 208 184" fill="none" stroke="#5a3a22" stroke-width="2.8"/>
+      <path d="M174 164 C174 152 206 152 206 164 C206 174 196 180 190 180 C184 180 174 174 174 164 Z" fill="#1d140e"/>
+      <ellipse cx="183" cy="160" rx="5.5" ry="3" fill="#fff" stroke="none" opacity=".85"/>
     </g>
-    <!-- brazos y patitas que sostienen el tallo (punto de agarre: 70,165) -->
-    <path d="M150 262 C126 262 100 250 82 232" fill="none" stroke="#b9c2d8" stroke-width="30"/>
-    <path d="M150 262 C126 262 100 250 82 232" fill="none" stroke="#fff" stroke-width="24"/>
-    <path d="M140 226 C120 218 98 202 80 184" fill="none" stroke="#b9c2d8" stroke-width="30"/>
-    <path d="M140 226 C120 218 98 202 80 184" fill="none" stroke="#fff" stroke-width="24"/>
-    <ellipse cx="72" cy="226" rx="22" ry="19" fill="#fff"/>
-    <ellipse cx="70" cy="178" rx="22" ry="19" fill="#fff"/>
-    <path d="M60 172 L60 184 M70 170 L70 184 M80 172 L80 184 M62 220 L62 232 M72 218 L72 232 M82 220 L82 232" fill="none" stroke="#d3d9e8" stroke-width="2"/>
+  </g>
+  </svg>
+  <g stroke="#6b4a33" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+    <!-- bracitos café y patitas blancas que sostienen el tallo (punto de agarre: 70,178) -->
+    <path d="M195 262 C148 264 100 250 82 232" fill="none" stroke="#6b4a33" stroke-width="30"/>
+    <path d="M195 262 C148 264 100 250 82 232" fill="none" stroke="#b8733d" stroke-width="24"/>
+    <path d="M185 226 C142 220 98 202 80 184" fill="none" stroke="#6b4a33" stroke-width="30"/>
+    <path d="M185 226 C142 220 98 202 80 184" fill="none" stroke="#b8733d" stroke-width="24"/>
+    <ellipse cx="72" cy="226" rx="22" ry="19" fill="#fffaf2"/>
+    <ellipse cx="70" cy="178" rx="22" ry="19" fill="#fffaf2"/>
+    <path d="M60 172 L60 184 M70 170 L70 184 M80 172 L80 184 M62 220 L62 232 M72 218 L72 232 M82 220 L82 232" fill="none" stroke-width="2"/>
   </g>
 </svg>
 
@@ -270,124 +297,45 @@
     this.p.push(x, y, z); this.c.push(r, g, b); this.s.push(size); this.m.push(tw || 0, rnd());
   };
 
-  var TREE_TOP = 1.5, TREE_H = 3.1, TREE_R = 1.05, TIERS = 7, GROUND = -2.0;
-  function treeRad(h) { return TREE_R * (0.08 + 0.92 * h); }
-  function treeY(h) { return TREE_TOP - h * TREE_H; }
+  var TREE_TOP = 1.5, TREE_H = 3.1, TREE_R = 1.05, TIERS = 6, GROUND = -2.0;
+  function treeRad(h) { return TREE_R * (0.10 + 0.90 * h); }
 
-  // bolsa del árbol: además guarda tipo de punto, secuencia (para luces) y normal (para iluminar en 3D)
-  var K_MATTE = 0, K_SHINY = 1, K_GLOW = 2, K_BULB = 3;
-  function TBag() { this.p = []; this.c = []; this.s = []; this.m = []; this.n = []; }
-  TBag.prototype.add = function (x, y, z, r, g, b, size, tw, kind, seq, nx, ny, nz) {
-    this.p.push(x, y, z); this.c.push(r, g, b); this.s.push(size);
-    this.m.push(tw || 0, rnd(), kind || 0, seq || 0);
-    this.n.push(nx || 0, ny === undefined ? 1 : ny, nz || 0);
-  };
-
-  var LIGHTS = [[1, 0.78, 0.25], [1, 0.18, 0.22], [0.3, 0.8, 1], [1, 0.42, 0.78], [0.55, 1, 0.45]];
-  var BALLS = [[1, 0.12, 0.2], [1, 0.72, 0.15], [0.25, 0.5, 1], [0.95, 0.35, 0.7], [0.85, 0.9, 1]];
-  var tree = new TBag(), bulbIdx = 0, ornIdx = 0;
-
-  function bpt(br, t) {                                               // punto sobre el eje de una rama
-    var r = br.R * t, y = br.y0 + (br.y1 - br.y0) * Math.pow(t, 1.35) + 0.035 * sstep(0.78, 1.0, t);
-    return [br.ca * r, y, br.sa * r];
+  var tree = new Bag();
+  for (var n = 0; n < 15000; n++) {                                   // follaje por pisos
+    var h = Math.pow(rnd(), 0.62), f = (h * TIERS) % 1, tier = Math.floor(h * TIERS);
+    var a = rnd() * TAU, edgeK = Math.pow(rnd(), 0.3);
+    var rad = treeRad(h) * (0.58 + 0.42 * f) * (1 + 0.08 * Math.sin(a * 9 + tier * 2));
+    var rr = rad * edgeK, y = TREE_TOP - h * TREE_H - 0.10 * f * edgeK;
+    var q = 0.45 + rnd() * 0.55, tip = edgeK > 0.93;
+    if (rnd() < 0.05 && f > 0.25) tree.add(Math.cos(a) * rr, y + 0.02, Math.sin(a) * rr, 0.75, 0.85, 1.0, 1.2 + rnd(), 0.5);
+    else tree.add(Math.cos(a) * rr, y, Math.sin(a) * rr, (tip ? 0.16 : 0.04) * q, (tip ? 0.85 : 0.55) * q, (tip ? 0.30 : 0.14) * q,
+                  rnd() < 0.06 ? 4.5 : 0.95 + rnd() * 0.7);
   }
-
-  for (var i = 0; i < TIERS; i++) {                                   // pisos de ramas
-    var nb = 7 + i * 3, hBot = (i + 1) / TIERS, tips = [];
-    for (var k = 0; k < nb; k++) {
-      var a = (k + rnd() * 0.6) / nb * TAU + i * 0.9, am = ((a % TAU) + TAU) % TAU;
-      var h0 = clamp((i - 0.35 + rnd() * 0.7) / TIERS, 0, 1);
-      var h1 = clamp(hBot - rnd() * 0.15 / TIERS, 0.04, 1);
-      var br = { R: treeRad(h1) * (0.9 + rnd() * 0.14), y0: treeY(h0), y1: treeY(h1), ca: Math.cos(a), sa: Math.sin(a) };
-      var ca = br.ca, sa = br.sa, wMax = 0.06 + 0.12 * br.R, seqBase = (i + am / TAU) / TIERS;
-
-      var cnt = Math.round(60 + 230 * br.R);                          // agujas
-      for (var n = 0; n < cnt; n++) {
-        var t = Math.pow(rnd(), 0.7);
-        var w = wMax * Math.pow(Math.sin(Math.PI * Math.min(1, 0.08 + t * 0.92)), 0.55);
-        var ang = rnd() * TAU, rr = Math.sqrt(rnd()), u = Math.cos(ang) * rr, v = Math.sin(ang) * rr;
-        var b0 = bpt(br, t), al = (rnd() - 0.5) * 0.03;
-        var x = b0[0] - sa * u * w + ca * al, y = b0[1] + v * w * 0.42, z = b0[2] + ca * u * w + sa * al;
-        var hh = clamp((TREE_TOP - y) / TREE_H, 0, 1), occ = sstep(0.0, 1.0, Math.hypot(x, z) / (treeRad(hh) + 0.05));
-        var q = 0.6 + rnd() * 0.4, lum = lerp(0.45, 1.25, t) * lerp(0.45, 1.0, occ) * q * 1.15;
-        var nx = ca * 0.8 - sa * u * 0.5, ny = 0.45 + v * 0.7, nz = sa * 0.8 + ca * u * 0.5;
-        if (v > 0.3 && rnd() < 0.10) tree.add(x, y + 0.008, z, 0.62 * q, 0.70 * q, 0.84 * q, 1.1 + rnd() * 0.5, 0, K_MATTE, 0, nx * 0.4, 1, nz * 0.4); // nieve
-        else if (rnd() < 0.04) tree.add(x, y, z, 0.02 * lum, 0.16 * lum, 0.05 * lum, 4.5 + rnd() * 2, 0, K_MATTE, 0, nx, ny, nz);
-        else {
-          var tip = t > 0.82 && rnd() < 0.35;
-          tree.add(x, y, z, (tip ? 0.20 : 0.05) * lum, (tip ? 0.85 : 0.60) * lum, (tip ? 0.28 : 0.16) * lum,
-                   0.95 + rnd() * 0.7, 0, K_MATTE, 0, nx, ny, nz);
-        }
-      }
-      for (var n = 0; n < 18; n++) {                                  // ramita
-        var b0 = bpt(br, rnd() * 0.9), q = 0.6 + rnd() * 0.4;
-        tree.add(b0[0], b0[1], b0[2], 0.16 * q, 0.20 * q, 0.07 * q, 1.0, 0, K_MATTE, 0, ca, 0.5, sa);
-      }
-      var nbul = i === 0 ? 1 : 2;                                     // focos de colores (animados)
-      for (var j = 0; j < nbul; j++) {
-        var t = nbul === 1 ? 0.8 : (j ? 0.88 : 0.55) + (rnd() - 0.5) * 0.08, b0 = bpt(br, t);
-        var x = b0[0] + ca * 0.025 - sa * (rnd() - 0.5) * 0.06, y = b0[1] + 0.035, z = b0[2] + sa * 0.025 + ca * (rnd() - 0.5) * 0.06;
-        var c = LIGHTS[bulbIdx++ % 5], sq = seqBase + t * 0.002;
-        tree.add(x, y, z, c[0], c[1], c[2], 4.2, 0, K_BULB, sq);
-        tree.add(x, y, z, c[0] * 0.32, c[1] * 0.32, c[2] * 0.32, 8, 0, K_BULB, sq);
-        tree.add(x, y, z, c[0] * 0.14, c[1] * 0.14, c[2] * 0.14, 17, 0, K_BULB, sq);
-      }
-      for (var j = 0; j < 5; j++) {                                   // lucecitas de hada en las puntas
-        var b0 = bpt(br, 0.86 + rnd() * 0.14);
-        tree.add(b0[0] + (rnd() - 0.5) * 0.04, b0[1] + 0.02 + rnd() * 0.02, b0[2] + (rnd() - 0.5) * 0.04,
-                 1, 0.86, 0.58, 1.5 + rnd() * 0.9, 1, K_GLOW);
-      }
-      if (i >= 1 && rnd() < 0.42) {                                   // esfera colgando de la rama
-        var t = 0.62 + rnd() * 0.22, b0 = bpt(br, t), w = wMax * 0.9, rad = 0.05 + 0.028 * hBot, c = BALLS[ornIdx++ % 5];
-        var cx = b0[0] + ca * 0.03, cy = b0[1] - w * 0.42 - rad - 0.02, cz = b0[2] + sa * 0.03;
-        for (var n = 0; n < 72; n++) {
-          var uu = rnd() * 2 - 1, tt = rnd() * TAU, s = Math.sqrt(1 - uu * uu), nx = s * Math.cos(tt), nz = s * Math.sin(tt), q = 0.85 + rnd() * 0.15;
-          tree.add(cx + rad * nx, cy + rad * uu, cz + rad * nz, c[0] * q, c[1] * q, c[2] * q, 1.2 + rnd() * 0.5, 0, K_SHINY, 0, nx, uu, nz);
-        }
-        for (var n = 0; n < 8; n++) tree.add(cx + (rnd() - 0.5) * 0.02, cy + rad + 0.01, cz + (rnd() - 0.5) * 0.02, 1, 0.8, 0.35, 1.1, 0, K_SHINY, 0, 0, 1, 0);
-        tree.add(cx, cy, cz, c[0] * 0.14, c[1] * 0.14, c[2] * 0.14, 9, 0.5, K_GLOW);
-      }
-      var tp = bpt(br, 0.97);
-      tips.push({ am: am, r: br.R * 0.97, y: tp[1] });
+  for (var n = 0; n < 1500; n++) {                                    // hilo de la guirnalda
+    var h = lerp(0.06, 1, rnd()), a = h * TAU * 5.5, rad = treeRad(h) * 0.92 + 0.03;
+    tree.add(Math.cos(a) * rad, TREE_TOP - h * TREE_H - 0.05 + (rnd() - 0.5) * 0.02, Math.sin(a) * rad, 0.75, 0.55, 0.12, 0.9 + rnd() * 0.5);
+  }
+  var LIGHTS = [[1, 0.82, 0.25], [1, 0.2, 0.25], [0.3, 0.85, 1], [1, 0.45, 0.75], [1, 1, 1]];
+  for (var i = 0; i < 170; i++) {                                     // luces
+    var h = lerp(0.06, 1, i / 169), a = h * TAU * 5.5, rad = treeRad(h) * 0.92 + 0.04, c = LIGHTS[i % 5];
+    var y = TREE_TOP - h * TREE_H - 0.05;
+    tree.add(Math.cos(a) * rad, y, Math.sin(a) * rad, c[0], c[1], c[2], 3.4, 1);
+    tree.add(Math.cos(a) * rad, y, Math.sin(a) * rad, c[0] * 0.22, c[1] * 0.22, c[2] * 0.22, 10, 1);
+  }
+  var BALLS = [[1, 0.12, 0.2], [1, 0.75, 0.15], [0.25, 0.55, 1], [1, 0.4, 0.7], [0.9, 0.95, 1]];
+  for (var i = 0; i < 30; i++) {                                      // esferas
+    var h = lerp(0.16, 0.97, (i + rnd()) / 30), a = i * 2.39996, f = (h * TIERS) % 1;
+    var rad = treeRad(h) * (0.58 + 0.42 * f) * 0.97, c = BALLS[i % 5];
+    var cx = Math.cos(a) * rad, cy = TREE_TOP - h * TREE_H - 0.12, cz = Math.sin(a) * rad;
+    for (var n = 0; n < 46; n++) {
+      var u = rnd() * 2 - 1, t = rnd() * TAU, s = Math.sqrt(1 - u * u), k = 0.55 + 0.45 * (u * 0.5 + 0.5);
+      tree.add(cx + 0.065 * s * Math.cos(t), cy + 0.065 * u, cz + 0.065 * s * Math.sin(t), c[0] * k, c[1] * k, c[2] * k, 1.1 + rnd() * 0.5);
     }
-    if (i >= 2 && i % 2 === 0) {                                      // guirnaldas de cuentas colgando entre puntas
-      tips.sort(function (p, q) { return p.am - q.am; });
-      var gold = i !== 4, gc = gold ? [1, 0.78, 0.32] : [0.85, 0.9, 1];
-      for (var j = 0; j < tips.length; j += 3) {
-        var A = tips[j], Bt = tips[(j + 3) % tips.length], da = Bt.am - A.am;
-        if (da <= 0) da += TAU;
-        var sag = 0.07 + 0.06 * A.r;
-        for (var n = 0; n < 40; n++) {
-          var s = n / 39, aa = A.am + da * s, q = 0.75 + rnd() * 0.25;
-          var r2 = lerp(A.r, Bt.r, s) * (1 - 0.05 * Math.sin(Math.PI * s)) + 0.02, yy = lerp(A.y, Bt.y, s) - sag * Math.sin(Math.PI * s);
-          tree.add(Math.cos(aa) * r2, yy, Math.sin(aa) * r2, gc[0] * q, gc[1] * q, gc[2] * q, 1.5, 0, K_SHINY, 0, Math.cos(aa), 0.3, Math.sin(aa));
-        }
-      }
-    }
+    tree.add(cx, cy, cz, c[0] * 0.25, c[1] * 0.25, c[2] * 0.25, 9, 0.6);
   }
-  for (var n = 0; n < 2500; n++) {                                    // relleno interior oscuro
-    var h = Math.pow(rnd(), 0.62), a = rnd() * TAU, r = treeRad(h) * 0.6 * Math.sqrt(rnd()), q = 0.5 + rnd() * 0.5;
-    tree.add(Math.cos(a) * r, treeY(h) - 0.1, Math.sin(a) * r, 0.02 * q, 0.20 * q, 0.06 * q, 1.0 + rnd() * 0.6, 0, K_MATTE, 0, Math.cos(a), 0.6, Math.sin(a));
-  }
-  var TURNS = 5.5;
-  function spiralPt(h, out) { var a = h * TAU * TURNS, r = treeRad(h) * 0.92 + 0.05 + (out || 0); return [Math.cos(a) * r, treeY(h) - 0.05, Math.sin(a) * r, a]; }
-  for (var n = 0; n < 2200; n++) {                                    // espiral de luz: hilo brillante
-    var h = lerp(0.04, 1, rnd()), sp = spiralPt(h), q = 0.7 + rnd() * 0.3;
-    tree.add(sp[0], sp[1] + (rnd() - 0.5) * 0.025, sp[2], 1.0 * q, 0.80 * q, 0.42 * q, 1.0 + rnd() * 0.6, 0.25, K_GLOW);
-  }
-  for (var n = 0; n < 700; n++) {                                     // resplandor suave del hilo
-    var h = lerp(0.04, 1, rnd()), sp = spiralPt(h);
-    tree.add(sp[0], sp[1], sp[2], 0.10, 0.07, 0.03, 7 + rnd() * 4, 0, K_GLOW);
-  }
-  for (var n = 0; n < 230; n++) {                                     // focos sobre la espiral (persiguen)
-    var h = lerp(0.04, 1, n / 229), sp = spiralPt(h, 0.01), c = LIGHTS[n % 5];
-    if (n % 3 === 0) c = [1, 0.95, 0.8];
-    tree.add(sp[0], sp[1], sp[2], c[0], c[1], c[2], 4.0, 0, K_BULB, h);
-    tree.add(sp[0], sp[1], sp[2], c[0] * 0.24, c[1] * 0.24, c[2] * 0.24, 12, 0, K_BULB, h);
-  }
-  for (var n = 0; n < 600; n++) {                                     // tronco
+  for (var n = 0; n < 450; n++) {                                     // tronco
     var a = rnd() * TAU, q = 0.5 + rnd() * 0.5;
-    tree.add(Math.cos(a) * 0.12, lerp(TREE_TOP - TREE_H + 0.3, GROUND, rnd()), Math.sin(a) * 0.12, 0.55 * q, 0.30 * q, 0.11 * q, 1.1, 0, K_MATTE, 0, Math.cos(a), 0, Math.sin(a));
+    tree.add(Math.cos(a) * 0.12, lerp(TREE_TOP - TREE_H - 0.1, GROUND, rnd()), Math.sin(a) * 0.12, 0.5 * q, 0.28 * q, 0.1 * q, 1.1);
   }
   (function star() {                                                  // estrella
     var pts = [], cy = TREE_TOP + 0.22;
@@ -401,21 +349,20 @@
       return ins;
     }
     var made = 0;
-    while (made < 1100) {
+    while (made < 900) {
       var x = (rnd() * 2 - 1) * 0.29, y = (rnd() * 2 - 1) * 0.29;
       if (!inside(x, y)) continue;
       var q = 0.6 + rnd() * 0.4, turn = (made % 3) * Math.PI / 3;
-      tree.add(x * Math.cos(turn), cy + y, x * Math.sin(turn), 1.0 * q, 0.82 * q, 0.25 * q, 1.2 + rnd() * 0.8, 0.4, K_GLOW);
+      tree.add(x * Math.cos(turn), cy + y, x * Math.sin(turn), 1.0 * q, 0.82 * q, 0.25 * q, 1.2 + rnd() * 0.8, 0.4);
       made++;
     }
     for (var i = 0; i < 10; i++) for (var n = 0; n < 40; n++) {       // contorno
       var p0 = pts[i], p1 = pts[(i + 1) % 10], t = rnd(), turn = (n % 3) * Math.PI / 3;
       var x = lerp(p0[0], p1[0], t), y = lerp(p0[1], p1[1], t);
-      tree.add(x * Math.cos(turn), cy + y, x * Math.sin(turn), 1, 0.95, 0.6, 1.5, 0.3, K_GLOW);
+      tree.add(x * Math.cos(turn), cy + y, x * Math.sin(turn), 1, 0.95, 0.6, 1.5, 0.3);
     }
-    tree.add(0, cy, 0, 0.35, 0.28, 0.08, 46, 0.6, K_GLOW);
-    tree.add(0, cy, 0, 0.5, 0.4, 0.12, 26, 1, K_GLOW);
-    tree.add(0, cy, 0, 0.9, 0.8, 0.4, 8, 1, K_GLOW);
+    tree.add(0, cy, 0, 0.5, 0.4, 0.12, 26, 1);
+    tree.add(0, cy, 0, 0.9, 0.8, 0.4, 7, 1);
   })();
 
   var ground = new Bag();
@@ -423,10 +370,6 @@
     var a = rnd() * TAU, r = Math.abs((rnd() + rnd() + rnd() - 1.5)) * 2.6, q = 0.25 + rnd() * 0.35;
     ground.add(Math.cos(a) * r, GROUND + 0.05 * Math.sin(a * 3 + r * 4) - 0.02, Math.sin(a) * r * 0.75, 0.75 * q, 0.85 * q, 1.0 * q,
                rnd() < 0.08 ? 5 : 1.0 + rnd() * 0.8, 0.3);
-  }
-  for (var n = 0; n < 280; n++) {                                     // reflejo de las luces en la nieve
-    var a = rnd() * TAU, r = 0.2 + Math.pow(rnd(), 0.6) * 1.3, c = LIGHTS[n % 5], q = 0.05 + rnd() * 0.06;
-    ground.add(Math.cos(a) * r, GROUND + 0.01, Math.sin(a) * r * 0.75, c[0] * q, c[1] * q, c[2] * q, 5 + rnd() * 6, 0.6);
   }
 
   // regalo (caja y tapa por separado para poder lanzar la tapa)
@@ -471,17 +414,19 @@
     g.setAttribute('aColor', new THREE.Float32BufferAttribute(bag.c, 3));
     g.setAttribute('aSize', new THREE.Float32BufferAttribute(bag.s, 1));
     g.setAttribute('aMeta', new THREE.Float32BufferAttribute(bag.m, 2));
-    var u = { uTime: uTime, uScale: uScale, uAlpha: { value: 1 } };
+    var u = { uTime: uTime, uScale: uScale, uAlpha: { value: 1 }, uBoost: { value: 1 } };
     var m = new THREE.ShaderMaterial({
       uniforms: u, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
       vertexShader: ['attribute vec3 aColor; attribute float aSize; attribute vec2 aMeta;',
-        'uniform float uTime; uniform float uScale; uniform float uAlpha; varying vec3 vColor; varying float vAlpha;',
+        'uniform float uTime; uniform float uScale; uniform float uAlpha; uniform float uBoost; varying vec3 vColor; varying float vAlpha;',
         'void main(){',
         '  float tw = 0.30 + 0.70 * abs(sin(uTime * (1.4 + aMeta.y * 1.8) + aMeta.y * 40.0));',
         '  vec4 mv = modelViewMatrix * vec4(position, 1.0);',
         '  gl_Position = projectionMatrix * mv;',
         '  gl_PointSize = max(1.0, aSize * uScale / -mv.z);',
-        '  vColor = aColor; vAlpha = uAlpha * mix(1.0, tw, aMeta.x);',
+        '  float lum = dot(aColor, vec3(0.299, 0.587, 0.114));',
+        '  vec3 vivid = max(mix(vec3(lum), aColor, 1.5) * 1.3, 0.0);',
+        '  vColor = mix(aColor, vivid, uBoost); vAlpha = uAlpha * mix(1.0, tw, aMeta.x);',
         '}'].join('\n'),
       fragmentShader: FRAG
     });
@@ -489,91 +434,9 @@
     return pts;
   }
 
-  // material del árbol: luz direccional, brillo especular, profundidad y luces animadas
-  function treePoints(bag) {
-    var g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(bag.p, 3));
-    g.setAttribute('aColor', new THREE.Float32BufferAttribute(bag.c, 3));
-    g.setAttribute('aSize', new THREE.Float32BufferAttribute(bag.s, 1));
-    g.setAttribute('aMeta', new THREE.Float32BufferAttribute(bag.m, 4));
-    g.setAttribute('aNormal', new THREE.Float32BufferAttribute(bag.n, 3));
-    var u = { uTime: uTime, uScale: uScale, uAlpha: { value: 1 } };
-    var m = new THREE.ShaderMaterial({
-      uniforms: u, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: ['attribute vec3 aColor; attribute float aSize; attribute vec4 aMeta; attribute vec3 aNormal;',
-        'uniform float uTime; uniform float uScale; uniform float uAlpha; varying vec3 vColor; varying float vAlpha;',
-        'void main(){',
-        '  vec4 wp = modelMatrix * vec4(position, 1.0);',
-        '  vec4 mv = viewMatrix * wp;',
-        '  gl_Position = projectionMatrix * mv;',
-        '  float kind = aMeta.z;',
-        '  float tw = 0.30 + 0.70 * abs(sin(uTime * (1.4 + aMeta.y * 1.8) + aMeta.y * 40.0));',
-        '  float a = uAlpha * mix(1.0, tw, aMeta.x);',
-        '  float depth = smoothstep(-1.0, 0.9, wp.z);',
-        '  vec3 col = aColor; float size = aSize;',
-        '  if (kind < 1.5) {',
-        '    vec3 n = normalize(mat3(modelMatrix) * aNormal);',
-        '    vec3 L = normalize(vec3(-0.55, 0.65, 0.55));',
-        '    float dif = max(dot(n, L), 0.0);',
-        '    float rim = max(dot(n, normalize(vec3(0.8, 0.15, -0.4))), 0.0);',
-        '    col = col * (0.26 + 1.05 * dif) + vec3(0.03, 0.05, 0.12) * rim;',
-        '    if (kind > 0.5) { vec3 hv = normalize(L + vec3(0.0, 0.0, 1.0)); col += vec3(1.0, 0.97, 0.9) * pow(max(dot(n, hv), 0.0), 26.0); }',
-        '    a *= 0.34 + 0.66 * depth;',
-        '  } else {',
-        '    a *= 0.40 + 0.60 * depth;',
-        '    if (kind > 2.5) {',
-        '      float cyc = mod(uTime / 7.0, 3.0);',
-        '      float wA = 1.0 - smoothstep(0.85, 1.0, cyc) + smoothstep(2.85, 3.0, cyc);',
-        '      float wB = smoothstep(0.85, 1.0, cyc) - smoothstep(1.85, 2.0, cyc);',
-        '      float wC = smoothstep(1.85, 2.0, cyc) - smoothstep(2.85, 3.0, cyc);',
-        '      float ch = pow(0.5 + 0.5 * sin(uTime * 4.0 - aMeta.w * 90.0), 3.0);',
-        '      float wv = 0.5 + 0.5 * sin(uTime * 2.2 + wp.y * 3.0);',
-        '      float tk = step(0.4, fract(sin(floor(uTime * 2.5) * 12.9898 + aMeta.y * 78.233) * 43758.5453));',
-        '      float b = wA * ch + wB * wv + wC * tk;',
-        '      a *= 0.38 + 0.62 * b; size *= 0.85 + 0.3 * b;',
-        '    }',
-        '  }',
-        '  gl_PointSize = max(1.0, size * uScale / -mv.z);',
-        '  vColor = col; vAlpha = a;',
-        '}'].join('\n'),
-      fragmentShader: FRAG
-    });
-    var pts = new THREE.Points(g, m); pts.frustumCulled = false; pts.userData.u = u;
-    return pts;
-  }
-
-  var treeObj = treePoints(tree), groundObj = staticPoints(ground), boxObj = staticPoints(box), lidObj = staticPoints(lid);
-
-  // luces desenfocadas al fondo (dan profundidad)
-  (function () {
-    var p = [], c = [], sz = [], m = [], BC = [[1, 0.72, 0.3], [1, 0.3, 0.35], [0.35, 0.6, 1], [1, 0.5, 0.8], [0.6, 1, 0.55]];
-    for (var n = 0; n < 46; n++) {
-      p.push((rnd() * 2 - 1) * 4.4, lerp(-2.6, 2.6, rnd()), -2.5 - rnd() * 4.5);
-      var col = BC[n % 5], k = 0.045 + rnd() * 0.05;
-      c.push(col[0] * k, col[1] * k, col[2] * k); sz.push(16 + rnd() * 26); m.push(rnd());
-    }
-    var g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
-    g.setAttribute('aColor', new THREE.Float32BufferAttribute(c, 3));
-    g.setAttribute('aSize', new THREE.Float32BufferAttribute(sz, 1));
-    g.setAttribute('aPh', new THREE.Float32BufferAttribute(m, 1));
-    var mat = new THREE.ShaderMaterial({
-      uniforms: { uTime: uTime, uScale: uScale, uAlpha: treeObj.userData.u.uAlpha },
-      transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: ['attribute vec3 aColor; attribute float aSize; attribute float aPh;',
-        'uniform float uTime; uniform float uScale; uniform float uAlpha; varying vec3 vColor; varying float vAlpha;',
-        'void main(){ vec3 pos = position; pos.y += sin(uTime * 0.12 + aPh * 10.0) * 0.12;',
-        '  vec4 mv = modelViewMatrix * vec4(pos, 1.0); gl_Position = projectionMatrix * mv;',
-        '  gl_PointSize = aSize * uScale / -mv.z;',
-        '  vColor = aColor; vAlpha = uAlpha * (0.55 + 0.45 * sin(uTime * (0.3 + aPh * 0.5) + aPh * 20.0)); }'].join('\n'),
-      fragmentShader: ['precision mediump float; varying vec3 vColor; varying float vAlpha;',
-        'void main(){ float d = length(gl_PointCoord - 0.5) * 2.0;',
-        '  float a = (1.0 - smoothstep(0.82, 1.0, d)) * (0.55 + 0.45 * smoothstep(0.55, 0.95, d));',
-        '  gl_FragColor = vec4(vColor * a * vAlpha, 1.0); }'].join('\n')
-    });
-    var bk = new THREE.Points(g, mat); bk.frustumCulled = false; scene.add(bk);
-  })();
+  var treeObj = staticPoints(tree), groundObj = staticPoints(ground), boxObj = staticPoints(box), lidObj = staticPoints(lid);
   var gift = new THREE.Group(); gift.add(boxObj); gift.add(lidObj);
+  boxObj.userData.u.uBoost.value = 0; lidObj.userData.u.uBoost.value = 0;   // regalo con su color original
   gift.position.set(GX, GROUND, GZ); gift.rotation.y = 0.5;
   scene.add(groundObj); scene.add(treeObj); scene.add(gift);
 
@@ -665,7 +528,7 @@
   scene.add(rose);
 
   /* ---------- cámara ---------- */
-  var VW = 1, VH = 1, CAM_Y = -0.25, HALF_VIS = 2.35, CAM_DIST = 8;
+  var VW = 1, VH = 1, CAM_Y = -0.25, HALF_VIS = 2.35;
   function resize() {
     VW = window.innerWidth; VH = window.innerHeight;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -674,7 +537,7 @@
     var halfH = 2.35, halfW = 1.12, tanV = Math.tan(camera.fov * Math.PI / 360);
     var dist = Math.max(halfH / tanV, halfW / (tanV * camera.aspect));
     camera.position.set(0, CAM_Y + 0.05, dist); camera.lookAt(0, CAM_Y, 0);
-    HALF_VIS = dist * tanV; CAM_DIST = dist;
+    HALF_VIS = dist * tanV;
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     uScale.value = VH * dpr * 0.0072 / tanV;
   }
@@ -688,14 +551,13 @@
   }
 
   /* ---------- secuencia ---------- */
-  var catEl = document.getElementById('cat'), bubble = document.getElementById('bubble');
+  var dogEl = document.getElementById('dog'), bubble = document.getElementById('bubble');
   var hint = document.getElementById('hint'), again = document.getElementById('again');
   var T_ROSE = 0.45, T_RISE = 1.8, T_BLOOM = 1.6, BLOOM_DUR = 3.2;
-  var T_CAT = T_ROSE + T_RISE + 2.0;          // el gato sale 2 s después de que la rosa terminó de salir
-  var T_BUBBLE = T_CAT + 1.0, T_AGAIN = T_BUBBLE + 1.5;
-  var CENTER = { x: 0.0, y: -0.04, s: 0.86 }, HOLD = { x: -0.36, y: 0.35, s: 0.70 };
+  var T_DOG = T_ROSE + T_RISE + 2.0;          // el perrito sale 2 s después de que la rosa terminó de salir
+  var T_BUBBLE = T_DOG + 1.0, T_AGAIN = T_BUBBLE + 1.5;
+  var CENTER = { x: 0.0, y: -0.04, s: 0.86 }, HOLD = { x: -0.42, y: 0.35, s: 0.70 };
   var opened = null, time = 0, rotY = 0, velY = 0.003, drag = null, moved = 0;
-  var treeRot = 0, treeVel = 0, sway = 1;
 
   function easeOut(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
   function easeIO(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
@@ -704,9 +566,10 @@
     opened = null; rotY = 0;
     rose.visible = false; uniforms.uProgress.value = 0; uniforms.uBloom.value = 0;
     treeObj.userData.u.uAlpha.value = 1; groundObj.userData.u.uAlpha.value = 1;
+    treeObj.userData.u.uBoost.value = 1; groundObj.userData.u.uBoost.value = 1;
     boxObj.userData.u.uAlpha.value = 1; lidObj.userData.u.uAlpha.value = 1;
     lidObj.position.set(0, GH + LIDH / 2, 0); lidObj.rotation.set(0, 0, 0);
-    catEl.classList.remove('on'); bubble.classList.remove('on'); again.classList.remove('on');
+    dogEl.classList.remove('on'); bubble.classList.remove('on'); again.classList.remove('on');
     hint.classList.remove('off');
   }
   reset();
@@ -721,7 +584,6 @@
     var dx = e.clientX - drag.x;
     moved += Math.abs(dx) + Math.abs(e.clientY - drag.y);
     if (opened !== null) { rotY += dx * 0.008; velY = dx * 0.0016; }
-    else { treeRot += dx * 0.008; treeVel = dx * 0.0012; }   // girar el árbol con el dedo
     drag.x = e.clientX; drag.y = e.clientY;
   });
   canvas.addEventListener('pointerup', function (e) {
@@ -737,12 +599,7 @@
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
     uTime.value = time;
-    if (!drag || opened !== null) treeRot += dt * 0.15 + treeVel;
-    treeVel *= 0.94; treeObj.rotation.y = treeRot;
-    // cámara que se mece suave (paralaje 3D); se queda quieta cuando sale la rosa
-    sway += ((opened === null ? 1 : 0) - sway) * 0.03;
-    camera.position.set(Math.sin(time * 0.23) * 0.45 * sway, CAM_Y + 0.05 + Math.sin(time * 0.17) * 0.12 * sway, CAM_DIST);
-    camera.lookAt(0, CAM_Y, 0); camera.updateMatrixWorld();
+    treeObj.rotation.y = time * 0.15;
 
     if (opened === null) {
       // el regalo da saltitos para llamar la atención
@@ -760,16 +617,17 @@
       lidObj.rotation.set(tl * 3.0, 0, -tl * 4.0);
       lidObj.userData.u.uAlpha.value = 1 - easeIO((tc - 0.7) / 0.7);
       boxObj.userData.u.uAlpha.value = 1 - easeIO((tc - 1.3) / 1.0);
-      var dim = 1 - 0.50 * easeIO((tc - 0.4) / 1.6) - 0.30 * easeIO((tc - T_CAT) / 1.0);
+      var dim = 1 - 0.50 * easeIO((tc - 0.4) / 1.6) - 0.30 * easeIO((tc - T_DOG) / 1.0);
       treeObj.userData.u.uAlpha.value = dim; groundObj.userData.u.uAlpha.value = dim;
+      var bst = 1 - easeIO((tc - 0.2) / 1.2); treeObj.userData.u.uBoost.value = bst; groundObj.userData.u.uBoost.value = bst;
 
       // 2) la rosa sale del regalo, sube y se abre
       if (tc >= T_ROSE) {
         rose.visible = true;
-        var r = easeOut((tc - T_ROSE) / T_RISE), h = easeIO((tc - T_CAT) / 1.0);
-        // altura de agarre: que el gato quede sentado justo en el borde inferior
+        var r = easeOut((tc - T_ROSE) / T_RISE), h = easeIO((tc - T_DOG) / 1.0);
+        // altura de agarre: que el perrito quede sentado justo en el borde inferior
         var cs = Math.min(VW / 400, VH / 660);
-        HOLD.y = CAM_Y + (0.5 - (VH - 236 * cs) / VH) * 2 * HALF_VIS + 2.02 * HOLD.s;
+        HOLD.y = CAM_Y + (0.5 - (VH - 236 * cs) / VH) * 2 * HALF_VIS + 2.28 * HOLD.s;
         var px = lerp(lerp(GX, CENTER.x, r), HOLD.x, h);
         var py = lerp(lerp(GROUND + GH + 0.25, CENTER.y, r), HOLD.y, h);
         var sc = lerp(lerp(0.06, CENTER.s, r), HOLD.s, h);
@@ -781,16 +639,16 @@
         rose.rotation.y = rotY; rose.rotation.x = lerp(0.30, 0.12, h);
         rose.updateMatrixWorld();
       }
-      // 3) el gato la agarra y saluda
-      if (tc >= T_CAT) {
-        var s = Math.min(VW / 400, VH / 660), a = toScreen(0.02, -2.02, 0, rose);
+      // 3) el perrito la agarra y saluda
+      if (tc >= T_DOG) {
+        var s = Math.min(VW / 485, VH / 660), a = toScreen(0.0, -2.28, 0, rose);
         var left = a.x - 70 * s, top = a.y - 178 * s;
-        catEl.style.width = (320 * s) + 'px'; catEl.style.height = (410 * s) + 'px';
-        catEl.style.left = left + 'px'; catEl.style.top = top + 'px';
-        catEl.classList.add('on');
+        dogEl.style.width = (365 * s) + 'px'; dogEl.style.height = (410 * s) + 'px';
+        dogEl.style.left = left + 'px'; dogEl.style.top = top + 'px';
+        dogEl.classList.add('on');
         bubble.style.fontSize = Math.max(16, 21 * s) + 'px';
         var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
-        var bx = clamp(left + 232 * s - bw * 0.58, 8, VW - bw - 8), by = Math.max(8, top + 46 * s - bh - 12);
+        var bx = clamp(left + 277 * s - bw * 0.58, 8, VW - bw - 8), by = Math.max(8, top + 46 * s - bh - 12);
         bubble.style.left = bx + 'px'; bubble.style.top = by + 'px';
         if (tc >= T_BUBBLE) bubble.classList.add('on');
         if (tc >= T_AGAIN) again.classList.add('on');

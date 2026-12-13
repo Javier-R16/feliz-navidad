@@ -21,6 +21,23 @@
          transform: translate(35%, 130%) rotate(10deg); transform-origin: 50% 100%;
          transition: transform .95s cubic-bezier(.2,1.35,.4,1), opacity .2s linear; }
   #dog.on { opacity: 1; transform: none; }
+  #dog .pup { transform-origin: 205px 405px; }
+  #dog.happy .tail { animation-duration: .45s; }
+  @keyframes hop  { 0%,58%,100% { transform: translateY(0) scale(1,1); } 68% { transform: translateY(0) scale(1.03,.96); }
+                    80% { transform: translateY(-14px) scale(.98,1.03); } 90% { transform: translateY(0) scale(1.02,.98); } }
+  @keyframes jump { 0% { transform: none; } 18% { transform: scale(1.06,.9); } 50% { transform: translateY(-64px) rotate(-6deg) scale(.96,1.06); }
+                    80% { transform: rotate(3deg) scale(1.05,.95); } 100% { transform: none; } }
+  .shoot { position: fixed; left: 0; top: 0; width: 140px; height: 2px; pointer-events: none; border-radius: 2px;
+           background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,240,200,.9)); opacity: 0;
+           box-shadow: 0 0 8px rgba(255,230,170,.7); transform-origin: 100% 50%; animation: shoot 1.3s ease-out forwards; }
+  @keyframes shoot { 0% { opacity: 0; transform: translate(0,0) rotate(var(--a)); }
+                     12% { opacity: 1; } 100% { opacity: 0; transform: translate(var(--sx),var(--sy)) rotate(var(--a)); } }
+  .heart { position: fixed; left: 0; top: 0; pointer-events: none; font-size: 24px; line-height: 1; color: #ffe9a8;
+           text-shadow: 0 0 12px rgba(255,210,120,.85); animation: rise 2.3s ease-out forwards; }
+  @keyframes rise { 0% { opacity: 0; transform: translate(0,0) scale(.4); }
+                    15% { opacity: 1; transform: translate(var(--dx1),-22px) scale(1); }
+                    100% { opacity: 0; transform: translate(var(--dx),var(--dy)) scale(1.15) rotate(var(--r)); } }
+  @media (prefers-reduced-motion: reduce) { #dog.happy .pup, #dog.trick .pup { animation: none; } }
   #dog .head { transform-origin: 190px 200px; animation: tilt 3.2s ease-in-out infinite; }
   #dog .tail { transform-origin: 268px 360px; animation: wag 1.4s ease-in-out infinite; }
   #dog .eye  { transform-box: fill-box; transform-origin: center; animation: blink 4s infinite; }
@@ -49,8 +66,9 @@
 <body>
 <canvas id="c"></canvas>
 
-<svg id="dog" viewBox="0 0 320 410" xmlns="http://www.w3.org/2000/svg" aria-label="Perrito">
-  <svg x="0" y="0" width="320" height="410" viewBox="0 0 320 410" overflow="visible">
+<svg id="dog" viewBox="0 0 356 410" xmlns="http://www.w3.org/2000/svg" aria-label="Perrito">
+<g class="pup">
+  <svg x="36" y="0" width="320" height="410" viewBox="0 0 320 410" overflow="visible">
   <g stroke="#6b4a33" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
     <!-- colita café con punta blanca -->
     <g class="tail">
@@ -103,14 +121,15 @@
   </svg>
   <g stroke="#6b4a33" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
     <!-- bracitos café y patitas blancas que sostienen el tallo (punto de agarre: 70,178) -->
-    <path d="M150 262 C126 262 100 250 82 232" fill="none" stroke="#6b4a33" stroke-width="30"/>
-    <path d="M150 262 C126 262 100 250 82 232" fill="none" stroke="#b8733d" stroke-width="24"/>
-    <path d="M140 226 C120 218 98 202 80 184" fill="none" stroke="#6b4a33" stroke-width="30"/>
-    <path d="M140 226 C120 218 98 202 80 184" fill="none" stroke="#b8733d" stroke-width="24"/>
+    <path d="M186 262 C144 264 100 250 82 232" fill="none" stroke="#6b4a33" stroke-width="30"/>
+    <path d="M186 262 C144 264 100 250 82 232" fill="none" stroke="#b8733d" stroke-width="24"/>
+    <path d="M176 226 C138 220 98 202 80 184" fill="none" stroke="#6b4a33" stroke-width="30"/>
+    <path d="M176 226 C138 220 98 202 80 184" fill="none" stroke="#b8733d" stroke-width="24"/>
     <ellipse cx="72" cy="226" rx="22" ry="19" fill="#fffaf2"/>
     <ellipse cx="70" cy="178" rx="22" ry="19" fill="#fffaf2"/>
     <path d="M60 172 L60 184 M70 170 L70 184 M80 172 L80 184 M62 220 L62 232 M72 218 L72 232 M82 220 L82 232" fill="none" stroke-width="2"/>
   </g>
+</g>
 </svg>
 
 <div id="bubble">¡Feliz Navidad,<br>Martina!</div>
@@ -438,6 +457,13 @@
   var gift = new THREE.Group(); gift.add(boxObj); gift.add(lidObj);
   boxObj.userData.u.uBoost.value = 0; lidObj.userData.u.uBoost.value = 0;   // regalo con su color original
   gift.position.set(GX, GROUND, GZ); gift.rotation.y = 0.5;
+  var sky = new Bag(), SKY = [[1, 1, 1], [1, 0.92, 0.75], [0.8, 0.88, 1], [1, 1, 1]];
+  for (var n = 0; n < 1100; n++) {                                    // cielo estrellado que titila
+    var c = SKY[n % 4], k = 0.45 + rnd() * 0.55, big = rnd() < 0.06;
+    sky.add(lerp(-11, 11, rnd()), lerp(-3.5, 7, rnd()), lerp(-9, -6, rnd()), c[0] * k, c[1] * k, c[2] * k,
+            big ? 4.2 + rnd() * 2 : 1.6 + rnd() * 1.6, big ? 1 : 0.7);
+  }
+  var skyObj = staticPoints(sky); skyObj.userData.u.uBoost.value = 0; scene.add(skyObj);
   scene.add(groundObj); scene.add(treeObj); scene.add(gift);
 
   // nieve cayendo
@@ -557,19 +583,47 @@
   var T_DOG = T_ROSE + T_RISE + 2.0;          // el perrito sale 2 s después de que la rosa terminó de salir
   var T_BUBBLE = T_DOG + 1.0, T_AGAIN = T_BUBBLE + 1.5;
   var CENTER = { x: 0.0, y: -0.04, s: 0.86 }, HOLD = { x: -0.36, y: 0.35, s: 0.70 };
-  var opened = null, time = 0, rotY = 0, velY = 0.003, drag = null, moved = 0;
+  var opened = null, time = 0, rotY = 0, velY = 0.003, drag = null, moved = 0, dragOff = 0;
 
   function easeOut(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
   function easeIO(t) { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }
 
+  /* ---------- sorpresas del perrito: saltitos, corazones, mensajes y truco al tocarlo ---------- */
+  var MSG_A = '¡Feliz Navidad,<br>Martina!', MSG_B = '¡Guau guau! 🐾<small>tócame</small>', MSG_C = '¡Guau! 🐾<small>¡Feliz Navidad!</small>';
+  var curMsg = '', lastHeart = 0, trickUntil = 0, dogBox = { left: 0, top: 0, s: 1 };
+  function setMsg(m) { if (m !== curMsg) { bubble.innerHTML = m; curMsg = m; } }
+  function heart(burst) {
+    var el = document.createElement('div'), syms = ['✨', '⭐', '🐾', '❄', '✨'];
+    el.className = 'heart'; el.textContent = syms[Math.floor(rnd() * syms.length)];
+    var hx = dogBox.left + (45 + 190 + (rnd() - 0.5) * 120) * dogBox.s, hy = dogBox.top + (90 + rnd() * 60) * dogBox.s;
+    el.style.left = hx + 'px'; el.style.top = hy + 'px'; el.style.fontSize = (burst ? 20 + rnd() * 16 : 16 + rnd() * 12) * Math.max(0.8, dogBox.s) + 'px';
+    var dx = (rnd() - 0.5) * (burst ? 260 : 90);
+    el.style.setProperty('--dx1', dx * 0.2 + 'px'); el.style.setProperty('--dx', dx + 'px');
+    el.style.setProperty('--dy', -(burst ? 140 + rnd() * 140 : 120 + rnd() * 80) + 'px'); el.style.setProperty('--r', (rnd() - 0.5) * 60 + 'deg');
+    if (burst) el.style.animationDuration = (1.4 + rnd() * 0.8) + 's';
+    document.body.appendChild(el); setTimeout(function () { el.remove(); }, 2600);
+  }
+
+  function shootingStar() {
+    var el = document.createElement('div'), x = VW * (0.15 + rnd() * 0.7), y = VH * (0.04 + rnd() * 0.22);
+    var ang = 18 + rnd() * 20, dist = 220 + rnd() * 220;
+    el.className = 'shoot'; el.style.left = x + 'px'; el.style.top = y + 'px';
+    el.style.setProperty('--a', ang + 'deg');
+    el.style.setProperty('--sx', dist * Math.cos(ang * Math.PI / 180) + 'px'); el.style.setProperty('--sy', dist * Math.sin(ang * Math.PI / 180) + 'px');
+    document.body.appendChild(el); setTimeout(function () { el.remove(); }, 1500);
+  }
+  var nextShoot = 2.5;
+
   function reset() {
-    opened = null; rotY = 0;
+    opened = null; rotY = 0; dragOff = 0;
     rose.visible = false; uniforms.uProgress.value = 0; uniforms.uBloom.value = 0;
     treeObj.userData.u.uAlpha.value = 1; groundObj.userData.u.uAlpha.value = 1;
     treeObj.userData.u.uBoost.value = 1; groundObj.userData.u.uBoost.value = 1;
     boxObj.userData.u.uAlpha.value = 1; lidObj.userData.u.uAlpha.value = 1;
     lidObj.position.set(0, GH + LIDH / 2, 0); lidObj.rotation.set(0, 0, 0);
     dogEl.classList.remove('on'); bubble.classList.remove('on'); again.classList.remove('on');
+    dogEl.classList.remove('happy'); dogEl.classList.remove('trick'); setMsg(MSG_A); trickUntil = 0;
+    Array.prototype.forEach.call(document.querySelectorAll('.heart'), function (h) { h.remove(); });
     hint.classList.remove('off');
   }
   reset();
@@ -598,6 +652,7 @@
   var last = performance.now();
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+    if (time > nextShoot) { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) shootingStar(); nextShoot = time + 4 + rnd() * 5; }
     uTime.value = time;
     treeObj.rotation.y = time * 0.15;
 
@@ -641,14 +696,19 @@
       }
       // 3) el perrito la agarra y saluda
       if (tc >= T_DOG) {
-        var s = Math.min(VW / 400, VH / 660), a = toScreen(0.02, -2.02, 0, rose);
+        var s = Math.min(VW / 436, VH / 660), a = toScreen(0.02, -2.02, 0, rose);
         var left = a.x - 70 * s, top = a.y - 178 * s;
-        dogEl.style.width = (320 * s) + 'px'; dogEl.style.height = (410 * s) + 'px';
+        dogEl.style.width = (356 * s) + 'px'; dogEl.style.height = (410 * s) + 'px';
         dogEl.style.left = left + 'px'; dogEl.style.top = top + 'px';
-        dogEl.classList.add('on');
+        dogEl.classList.add('on'); dogBox.left = left; dogBox.top = top; dogBox.s = s;
+        if (tc >= T_BUBBLE) {
+          dogEl.classList.add('happy');
+          var ph = (tc - T_BUBBLE) % 8;
+          setMsg(MSG_A);
+        }
         bubble.style.fontSize = Math.max(16, 21 * s) + 'px';
         var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
-        var bx = clamp(left + 232 * s - bw * 0.58, 8, VW - bw - 8), by = Math.max(8, top + 46 * s - bh - 12);
+        var bx = clamp(left + 268 * s - bw * 0.58, 8, VW - bw - 8), by = Math.max(8, top + 46 * s - bh - 12);
         bubble.style.left = bx + 'px'; bubble.style.top = by + 'px';
         if (tc >= T_BUBBLE) bubble.classList.add('on');
         if (tc >= T_AGAIN) again.classList.add('on');
